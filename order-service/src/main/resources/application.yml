@@ -1,0 +1,61 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/orderdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+payment-service:
+  url: ${PAYMENT_SERVICE_URL:http://localhost:8081}
+  connect-timeout: ${PAYMENT_CONNECT_TIMEOUT:3s}
+  read-timeout: ${PAYMENT_READ_TIMEOUT:5s}
+
+resilience:
+  payment:
+    retry:
+      max-attempts: 3
+      initial-interval: 1s
+      multiplier: 2.0
+    circuit:
+      failure-rate-threshold: 50
+      wait-duration: 30s
+      sliding-window-size: 10
+      minimum-calls: 5
+      permitted-half-open-calls: 3
+
+outbox:
+  poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:5000}
+  batch-size: ${OUTBOX_BATCH_SIZE:50}
+
+security:
+  jwt:
+    issuer: ${JWT_ISSUER:paystock}
+    signing-key: ${JWT_SIGNING_KEY:dev-only-signing-key-change-in-production-must-be-at-least-256-bits-long}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
+
+logging:
+  level:
+    com.paystock: DEBUG
