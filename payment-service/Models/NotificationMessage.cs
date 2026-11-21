@@ -8,6 +8,6 @@ public class NotificationMessage
     public string Status { get; set; } = default!;
     public decimal Amount { get; set; }
     public DateTime OccurredAt { get; set; }
-    public string CorrelationId { get; set; } = default!;
+    public string CorrelationId { get; set; }
     public int RetryCount { get; set; } = 0;
 }
