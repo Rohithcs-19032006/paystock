@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-primary": "#005ac2",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed": "#d9e2fc",
+          "on-primary-container": "#00285d",
+          "surface-variant": "#2f3445",
+          "on-error": "#690005",
+          "background": "#0d1322",
+          "primary-fixed-dim": "#adc6ff",
+          "error-container": "#93000a",
+          "on-tertiary-fixed-variant": "#3e475b",
+          "surface-dim": "#0d1322",
+          "surface-container-low": "#151b2b",
+          "tertiary": "#bdc6e0",
+          "surface-container-highest": "#2f3445",
+          "on-tertiary": "#273044",
+          "on-primary": "#002e6a",
+          "inverse-on-surface": "#2a3040",
+          "primary": "#adc6ff",
+          "on-primary-fixed": "#001a42",
+          "secondary-fixed-dim": "#2fd9f4",
+          "surface-container-lowest": "#080e1d",
+          "on-secondary-fixed": "#001f25",
+          "on-surface-variant": "#c2c6d6",
+          "surface-bright": "#33394a",
+          "tertiary-fixed-dim": "#bdc6e0",
+          "surface-tint": "#adc6ff",
+          "outline": "#8c909f",
+          "on-secondary-fixed-variant": "#004e5a",
+          "secondary-container": "#00cbe6",
+          "on-surface": "#dde2f8",
+          "primary-fixed": "#d8e2ff",
+          "on-tertiary-fixed": "#121b2e",
+          "on-tertiary-container": "#212a3d",
+          "primary-container": "#4d8eff",
+          "on-background": "#dde2f8",
+          "tertiary-container": "#8890a8",
+          "on-primary-fixed-variant": "#004395",
+          "secondary-fixed": "#a2eeff",
+          "surface-container": "#191f2f",
+          "secondary": "#5de6ff",
+          "on-secondary": "#00363e",
+          "surface": "#0d1322",
+          "surface-container-high": "#242a3a",
+          "outline-variant": "#424754",
+          "inverse-surface": "#dde2f8",
+          "error": "#ffb4ab",
+          "on-secondary-container": "#00515d"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-lg pb-space-lg"><div class="px-space-lg mb-space-lg flex items-center gap-space-sm"><img alt="PayStock Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSXSzcL0QdAU1Fe5OiIyHOC33EFH098cb1zFmH1qDsRooJr4pNdxxsFjfUG4JoG7hvm-r6dwHkaLfLtetiFVib6KgvEp9Q41TUz0utYTOMeNY7teHhXVXqHjQaNiz8uSNvZs_eafBwwG_Nd5aSJmfu2QjZLtEHAWZk9Hs3aBHYzWvAk4Lh-bVHGNsMfuH2zH47QLbY0Y23dJU9HQ19DlujaYPMA0WkjZGGdA-8tQ-d"/><span class="text-headline-sm font-headline-sm text-primary">PayStock Admin</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-headline-sm rounded-lg" data-path="admin-overview" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Overview</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="product-management" href="#"><span class="material-symbols-outlined mr-space-md">inventory_2</span>Products</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="inventory" href="#"><span class="material-symbols-outlined mr-space-md">warehouse</span>Inventory</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="admin-orders" href="#"><span class="material-symbols-outlined mr-space-md">shopping_cart</span>Orders</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-history" href="#"><span class="material-symbols-outlined mr-space-md">history</span>Audit History</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter"><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container px-space-sm py-space-xs rounded-lg border border-outline-variant"><span class="text-label-sm text-on-surface-variant mr-space-xs">Role:</span><a class="text-label-md text-on-surface-variant hover:text-on-surface px-space-xs rounded" data-path="products" href="#">Customer</a><span class="text-outline-variant mx-space-xs">/</span><a class="text-label-md text-primary font-headline-sm px-space-xs rounded" data-path="admin-overview" href="#">Admin</a></div></div><div class="flex items-center gap-space-md"><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined">notifications</span><span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-secondary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full p-gutter space-y-space-xl">
+<!-- Top Section: Welcome & Telemetry Strip -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-space-md">
+<div>
+<span class="text-label-sm text-primary uppercase tracking-widest font-label-sm">Command Center / Node-01</span>
+<h1 class="text-headline-lg font-headline-lg text-on-surface mt-space-xs">Dashboard Telemetry &amp; Inventory</h1>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-md py-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-body-sm text-on-surface-variant">Cluster Health: <strong class="text-on-surface">99.98%</strong></span>
+</div>
+<span class="text-outline-variant">|</span>
+<span class="text-body-sm text-on-surface-variant">Sync Latency: <strong class="text-primary">14ms</strong></span>
+</div>
+</div>
+<!-- Key Summary Metrics Grid (Bento Style) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-space-md">
+<!-- Total Products -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Total Products</span>
+<div class="p-space-xs bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">24</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-body-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+2 this week</span>
+</div>
+</div>
+</div>
+<!-- Total Orders -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Total Orders</span>
+<div class="p-space-xs bg-secondary/10 text-secondary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">1,280</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-body-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+12.4% vs last</span>
+</div>
+</div>
+</div>
+<!-- Total Inventory Value -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-tertiary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Inventory Value</span>
+<div class="p-space-xs bg-tertiary/10 text-tertiary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">$142,500</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<span>Valuation secure</span>
+</div>
+</div>
+</div>
+<!-- Confirmed Orders -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Confirmed</span>
+<div class="p-space-xs bg-emerald-500/10 text-emerald-400 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">1,210</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-body-sm text-emerald-400">
+<span>94.5% success rate</span>
+</div>
+</div>
+</div>
+<!-- Rejected Orders -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-error/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Rejected</span>
+<div class="p-space-xs bg-error/10 text-error rounded-lg">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">45</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-body-sm text-error">
+<span>Payment timeouts</span>
+</div>
+</div>
+</div>
+<!-- Low Stock Products -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all border-l-2 border-secondary">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Low Stock</span>
+<div class="p-space-xs bg-secondary/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-secondary">3</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-body-sm text-on-surface-variant">
+<span>Action required</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Grid: Inventory Management & System Metrics -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column: Inventory Table (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-container-low rounded-xl p-space-lg flex flex-col">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-space-md mb-space-lg">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Live Inventory Registry</h2>
+<p class="text-body-sm text-on-surface-variant">Real-time multi-runtime stock tracking and quick adjustments.</p>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<div class="relative flex-1 sm:flex-initial">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+<input class="bg-surface-container text-on-surface text-body-sm rounded-lg pl-9 pr-space-md py-2 w-full sm:w-64 focus:outline-none focus:ring-1 focus:ring-secondary transition-all" placeholder="Filter products..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md px-space-md py-2 rounded-lg transition-all flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Product</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-label-sm text-on-surface-variant border-b border-surface-container">
+<th class="py-space-sm px-space-md font-label-sm">Product ID</th>
+<th class="py-space-sm px-space-md font-label-sm">Name</th>
+<th class="py-space-sm px-space-md font-label-sm">Price</th>
+<th class="py-space-sm px-space-md font-label-sm">Available</th>
+<th class="py-space-sm px-space-md font-label-sm">Status</th>
+<th class="py-space-sm px-space-md font-label-sm text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/50 text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-md font-mono text-body-sm text-primary">PRD-8801</td>
+<td class="py-space-md px-space-md font-headline-sm text-on-surface">Quantum Neural Core v2</td>
+<td class="py-space-md px-space-md text-on-surface-variant">$12,450.00</td>
+<td class="py-space-md px-space-md text-on-surface font-semibold">142</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-0.5 rounded-full text-label-sm bg-emerald-500/10 text-emerald-400">In Stock</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Decrease Stock">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Increase Stock">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-primary rounded transition-colors" title="Configure">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-md font-mono text-body-sm text-primary">PRD-8802</td>
+<td class="py-space-md px-space-md font-headline-sm text-on-surface">Photon Edge Gateway</td>
+<td class="py-space-md px-space-md text-on-surface-variant">$3,200.00</td>
+<td class="py-space-md px-space-md text-secondary font-semibold">4</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-0.5 rounded-full text-label-sm bg-secondary/10 text-secondary">Low Stock</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Decrease Stock">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Increase Stock">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-primary rounded transition-colors" title="Configure">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-md font-mono text-body-sm text-primary">PRD-8803</td>
+<td class="py-space-md px-space-md font-headline-sm text-on-surface">Sub-Atomic Accelerator Module</td>
+<td class="py-space-md px-space-md text-on-surface-variant">$24,900.00</td>
+<td class="py-space-md px-space-md text-error font-semibold">0</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-0.5 rounded-full text-label-sm bg-error/10 text-error">Out of Stock</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Decrease Stock">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Increase Stock">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-primary rounded transition-colors" title="Configure">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-md font-mono text-body-sm text-primary">PRD-8804</td>
+<td class="py-space-md px-space-md font-headline-sm text-on-surface">Synthetic Memory Array 64TB</td>
+<td class="py-space-md px-space-md text-on-surface-variant">$8,750.00</td>
+<td class="py-space-md px-space-md text-on-surface font-semibold">89</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-0.5 rounded-full text-label-sm bg-emerald-500/10 text-emerald-400">In Stock</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Decrease Stock">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Increase Stock">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-primary rounded transition-colors" title="Configure">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-md font-mono text-body-sm text-primary">PRD-8805</td>
+<td class="py-space-md px-space-md font-headline-sm text-on-surface">Cybernetic Mesh Transceiver</td>
+<td class="py-space-md px-space-md text-on-surface-variant">$1,450.00</td>
+<td class="py-space-md px-space-md text-secondary font-semibold">2</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-0.5 rounded-full text-label-sm bg-secondary/10 text-secondary">Low Stock</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Decrease Stock">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded transition-colors" title="Increase Stock">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container text-primary rounded transition-colors" title="Configure">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex items-center justify-between mt-space-md pt-space-md border-t border-surface-container text-body-sm text-on-surface-variant">
+<span>Showing 1-5 of 24 products</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 bg-surface-container rounded text-on-surface hover:bg-surface-bright transition-colors">Prev</button>
+<button class="px-space-sm py-1 bg-primary text-on-primary rounded font-semibold">1</button>
+<button class="px-space-sm py-1 bg-surface-container rounded text-on-surface hover:bg-surface-bright transition-colors">2</button>
+<button class="px-space-sm py-1 bg-surface-container rounded text-on-surface hover:bg-surface-bright transition-colors">3</button>
+<button class="px-space-sm py-1 bg-surface-container rounded text-on-surface hover:bg-surface-bright transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Right Column: System Analytics & Low Stock Alerts (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col space-y-space-lg">
+<!-- Low Stock Critical Warnings -->
+<div class="bg-surface-container-low rounded-xl p-space-lg">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">warning</span>
+<span>Critical Low Stock</span>
+</h3>
+<span class="px-space-sm py-0.5 rounded-full text-label-sm bg-secondary/10 text-secondary">3 items</span>
+</div>
+<div class="space-y-space-sm">
+<div class="p-space-md bg-surface-container rounded-lg flex items-center justify-between">
+<div>
+<div class="text-body-md font-semibold text-on-surface">Photon Edge Gateway</div>
+<div class="text-body-sm text-secondary">Only 4 units remaining</div>
+</div>
+<button class="bg-secondary/20 hover:bg-secondary/30 text-secondary text-label-md px-space-sm py-1.5 rounded transition-all">Restock</button>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg flex items-center justify-between">
+<div>
+<div class="text-body-md font-semibold text-on-surface">Cybernetic Transceiver</div>
+<div class="text-body-sm text-secondary">Only 2 units remaining</div>
+</div>
+<button class="bg-secondary/20 hover:bg-secondary/30 text-secondary text-label-md px-space-sm py-1.5 rounded transition-all">Restock</button>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg flex items-center justify-between">
+<div>
+<div class="text-body-md font-semibold text-on-surface">Neural Interface Link</div>
+<div class="text-body-sm text-secondary">Only 1 unit remaining</div>
+</div>
+<button class="bg-secondary/20 hover:bg-secondary/30 text-secondary text-label-md px-space-sm py-1.5 rounded transition-all">Restock</button>
+</div>
+</div>
+</div>
+<!-- Realtime Transaction Stream -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Runtime Activity</h3>
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+</div>
+<div class="space-y-space-md flex-1">
+<div class="flex items-start gap-space-md">
+<div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg mt-0.5">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div>
+<div class="text-body-md text-on-surface">Order #1280 Confirmed</div>
+<div class="text-body-sm text-on-surface-variant">Quantum Neural Core v2 (x2)</div>
+<div class="text-label-sm text-outline mt-0.5">2 mins ago</div>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="p-2 bg-primary/10 text-primary rounded-lg mt-0.5">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</div>
+<div>
+<div class="text-body-md text-on-surface">Inventory Adjusted</div>
+<div class="text-body-sm text-on-surface-variant">+50 units added to PRD-8804</div>
+<div class="text-label-sm text-outline mt-0.5">14 mins ago</div>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="p-2 bg-error/10 text-error rounded-lg mt-0.5">
+<span class="material-symbols-outlined text-[16px]">block</span>
+</div>
+<div>
+<div class="text-body-md text-on-surface">Order #1279 Rejected</div>
+<div class="text-body-sm text-on-surface-variant">Gateway timeout on payment endpoint</div>
+<div class="text-label-sm text-outline mt-0.5">28 mins ago</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

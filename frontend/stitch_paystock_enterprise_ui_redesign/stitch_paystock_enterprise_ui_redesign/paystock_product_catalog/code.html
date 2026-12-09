@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-primary": "#005ac2",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed": "#d9e2fc",
+          "on-primary-container": "#00285d",
+          "surface-variant": "#2f3445",
+          "on-error": "#690005",
+          "background": "#0d1322",
+          "primary-fixed-dim": "#adc6ff",
+          "error-container": "#93000a",
+          "on-tertiary-fixed-variant": "#3e475b",
+          "surface-dim": "#0d1322",
+          "surface-container-low": "#151b2b",
+          "tertiary": "#bdc6e0",
+          "surface-container-highest": "#2f3445",
+          "on-tertiary": "#273044",
+          "on-primary": "#002e6a",
+          "inverse-on-surface": "#2a3040",
+          "primary": "#adc6ff",
+          "on-primary-fixed": "#001a42",
+          "secondary-fixed-dim": "#2fd9f4",
+          "surface-container-lowest": "#080e1d",
+          "on-secondary-fixed": "#001f25",
+          "on-surface-variant": "#c2c6d6",
+          "surface-bright": "#33394a",
+          "tertiary-fixed-dim": "#bdc6e0",
+          "surface-tint": "#adc6ff",
+          "outline": "#8c909f",
+          "on-secondary-fixed-variant": "#004e5a",
+          "secondary-container": "#00cbe6",
+          "on-surface": "#dde2f8",
+          "primary-fixed": "#d8e2ff",
+          "on-tertiary-fixed": "#121b2e",
+          "on-tertiary-container": "#212a3d",
+          "primary-container": "#4d8eff",
+          "on-background": "#dde2f8",
+          "tertiary-container": "#8890a8",
+          "on-primary-fixed-variant": "#004395",
+          "secondary-fixed": "#a2eeff",
+          "surface-container": "#191f2f",
+          "secondary": "#5de6ff",
+          "on-secondary": "#00363e",
+          "surface": "#0d1322",
+          "surface-container-high": "#242a3a",
+          "outline-variant": "#424754",
+          "inverse-surface": "#dde2f8",
+          "error": "#ffb4ab",
+          "on-secondary-container": "#00515d"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="PayStock Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ9YxXBzxc2eRSkkFa3jdTKLAr9QPZKRi4tg3egOtBw8qqgreJiBmoiF1Enh9ytr72KK_h_JAOJTxUPrS4z5LHmW8QMWqZ9eQeA4QFQxZwcRdWnCI8L5250t7qMpGyo1HmDuHjnK_LCxsXcRPCv-o0LyyTj8FjQkVnHg9f1aqoM4_CC43v8_xuBPv1jllN88u4yzAxgzV0izZ5HhwOATAOQHEuENIDqb6uq3DE179f"/><span class="text-headline-sm text-on-surface tracking-tight">PayStock</span></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a aria-current="page" class="transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg" data-path="products" href="#">Products</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart" href="#">Cart</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders" href="#">Orders</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="saga-timeline" href="#">Saga Timeline</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container px-space-sm py-space-xs rounded-lg border border-outline-variant"><span class="text-label-sm text-on-surface-variant mr-space-xs">Role:</span><a class="text-label-md text-primary font-headline-sm px-space-xs rounded" data-path="customer-dashboard" href="#">Customer</a><span class="text-outline-variant mx-space-xs">/</span><a class="text-label-md text-on-surface-variant hover:text-on-surface px-space-xs rounded" data-path="admin-overview" href="#">Admin</a></div><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined">notifications</span><span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-secondary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full pb-24">
+<!-- Sub-header & Filter Bar -->
+<div class="w-full bg-surface-container-low py-space-xl px-gutter shadow-sm">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-space-xs bg-primary-container text-on-primary-container text-label-sm rounded-full font-headline-sm">CATALOG V4.2</span>
+<span class="text-body-sm text-on-surface-variant">Multi-Runtime Enterprise Registry</span>
+</div>
+<h1 class="text-headline-xl text-on-surface">Cloud Infrastructure &amp; Services</h1>
+</div>
+<!-- Search Input -->
+<div class="relative w-full md:w-80">
+<span class="absolute inset-y-0 left-0 flex items-center pl-space-md pointer-events-none text-on-surface-variant material-symbols-outlined">search</span>
+<input class="w-full bg-surface-container text-on-surface pl-12 pr-space-md py-space-sm rounded-xl text-body-md focus:outline-none focus:ring-2 focus:ring-secondary transition-all shadow-inner" id="product-search" placeholder="Search nodes, buses, gateways..." type="text"/>
+</div>
+</div>
+<!-- Category Filter Pills -->
+<div class="max-w-7xl mx-auto mt-space-lg flex items-center gap-space-sm overflow-x-auto pb-space-xs">
+<button class="category-btn px-space-md py-space-sm bg-primary text-on-primary rounded-xl text-label-md font-headline-sm transition-all shadow-sm" data-category="all">All Services</button>
+<button class="category-btn px-space-md py-space-sm bg-surface-container text-on-surface-variant hover:text-on-surface rounded-xl text-label-md transition-all" data-category="microservices">Microservices</button>
+<button class="category-btn px-space-md py-space-sm bg-surface-container text-on-surface-variant hover:text-on-surface rounded-xl text-label-md transition-all" data-category="cloud-native">Cloud Native</button>
+<button class="category-btn px-space-md py-space-sm bg-surface-container text-on-surface-variant hover:text-on-surface rounded-xl text-label-md transition-all" data-category="databases">Databases</button>
+<button class="category-btn px-space-md py-space-sm bg-surface-container text-on-surface-variant hover:text-on-surface rounded-xl text-label-md transition-all" data-category="devops">DevOps</button>
+</div>
+</div>
+<!-- Main Catalog Grid -->
+<div class="max-w-7xl mx-auto px-gutter w-full mt-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg" id="product-grid">
+<!-- Product 1 -->
+<div class="product-card flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300" data-category="microservices" data-name="Microservice Cluster Node">
+<div class="relative h-48 w-full bg-cover bg-center overflow-hidden" data-alt="A glowing abstract 3D architectural node visualization representing high-performance microservice computing clusters in deep navy blue and vibrant electric blue lighting with geometric lattice structures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDpIEGnf2zBP6gotMAoej7Mc7aIsF19Lif-PnXJzE_bz92ACWkVaXhclIKtfaS2hZqnwhT8f2i4aiais_GZWUoXsfjoXZCx0QagZ4NCvDLldGbeJwzlMkhSOV5d1Xv-IGyVN04l0u9PsTBksSZuhAHkDIuMMj6gyzXMSIPE2bTMYhaeI8VHdMG7NNruB-s8jkkOlCfhybiLH4UrpML8t4JD8tw_1tP0ZDAherv3g7op')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs bg-surface/80 backdrop-blur-md text-secondary text-label-sm rounded-full font-headline-sm flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> 99.99% SLA
+          </span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="text-label-sm text-primary uppercase tracking-wider font-headline-sm">Microservices</span>
+<h3 class="text-headline-sm text-on-surface">Microservice Cluster Node</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Autoscaling container runtime pre-configured with zero-trust mTLS and automated circuit breaking.</p>
+</div>
+<div class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">In Stock: <strong class="text-on-surface">142 units</strong></span>
+<span class="text-headline-md text-primary">$299.00</span>
+</div>
+<button class="w-full py-space-sm px-space-md bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container rounded-xl text-label-md font-headline-sm flex items-center justify-center gap-space-sm transition-all shadow-md active:scale-95" onclick="addToCart(this, 'Microservice Cluster Node')">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+              Add to Cart
+            </button>
+</div>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="product-card flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300" data-category="cloud-native" data-name="Distributed Event Bus">
+<div class="relative h-48 w-full bg-cover bg-center overflow-hidden" data-alt="Dynamic visualization of data streams flowing through a distributed event bus with cyan particle trails connecting glowing core nodes across a dark matrix background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDh9B3qZTL6JcYZR6WMfL0O9ku7AC-m6RditBcDjSwOq_ClRLRxkhabqwGpK4QDsUMT8fIrq9QYToqBRhXH3Utwq0FKRLzdmvefa3aTdZUCUwJ7a2GVBFB_RKoogyARWQcJ9etFSBF7Luvi6YP4DLpCtJhASrN-ULR1H1zh6caXfIeO9erbgxMjaqRfikRlp5ePu7GtwZdtH9hiJecOlccwrx5TOuq-uKnxsxEePKZD')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs bg-surface/80 backdrop-blur-md text-secondary text-label-sm rounded-full font-headline-sm flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> 10M msg/sec
+          </span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="text-label-sm text-primary uppercase tracking-wider font-headline-sm">Cloud Native</span>
+<h3 class="text-headline-sm text-on-surface">Distributed Event Bus</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">High-throughput, low-latency streaming pipeline optimized for mission-critical event-driven architectures.</p>
+</div>
+<div class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">In Stock: <strong class="text-on-surface">88 units</strong></span>
+<span class="text-headline-md text-primary">$299.00</span>
+</div>
+<button class="w-full py-space-sm px-space-md bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container rounded-xl text-label-md font-headline-sm flex items-center justify-center gap-space-sm transition-all shadow-md active:scale-95" onclick="addToCart(this, 'Distributed Event Bus')">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+              Add to Cart
+            </button>
+</div>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="product-card flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300" data-category="databases" data-name="Cloud Cache Instance">
+<div class="relative h-48 w-full bg-cover bg-center overflow-hidden" data-alt="High-density memory storage visualization rendered in glowing electric blue and cyan light grids, emphasizing high-speed distributed cache instances." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0P1u0sqGkFZhNIacDzqPEwbB0-A6mE-yg7bWNkdMwy8u64zunuLm0cxtrGW3_atJ8351KgVHNBoaw9ZSKdM7FHy0g0SfqbL-Ect4EE0KV9N64JzLMyJQJW0UzaldwWxbcp3BVU7_5v63cFZmuuIh7tDlWMbGdMZtuE9WbvDuS-igdnijL55VofPX0UxJuzHaGGbNcLmz9k4PwAeoH_VxG_pzl5eH1Jv6mQB1jLKyU')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs bg-surface/80 backdrop-blur-md text-secondary text-label-sm rounded-full font-headline-sm flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Sub-ms latency
+          </span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="text-label-sm text-primary uppercase tracking-wider font-headline-sm">Databases</span>
+<h3 class="text-headline-sm text-on-surface">Cloud Cache Instance</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">In-memory distributed key-value store with multi-region replication and automatic failover guarantees.</p>
+</div>
+<div class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">In Stock: <strong class="text-on-surface">210 units</strong></span>
+<span class="text-headline-md text-primary">$299.00</span>
+</div>
+<button class="w-full py-space-sm px-space-md bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container rounded-xl text-label-md font-headline-sm flex items-center justify-center gap-space-sm transition-all shadow-md active:scale-95" onclick="addToCart(this, 'Cloud Cache Instance')">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+              Add to Cart
+            </button>
+</div>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="product-card flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300" data-category="devops" data-name="High-Throughput Gateway">
+<div class="relative h-48 w-full bg-cover bg-center overflow-hidden" data-alt="Futuristic API gateway routing console visualized with glowing geometric firewall rings and neon blue telemetry graphs against a dark surface background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLMjeN_m3MtPXqWOUT6nyWGWhfUn1h6q2UG2Y58VT6SjUQ7C3LoeR9dPduOKPgOu4AktvtG4m6oiFz-8EHMW7V9bXxCT393s6a7iK9L5O77ZaHxsdwnneiPMBG0r4N3e7DP2O3KvA6b9D8KGaZUTQ3lUyPJkvlFD56BncD81WpMqgEvCFfG4j06Z_ZWsndBCmyoS1WymsCNm3RcAo1M4Dab4eYxIDnpK3rMdTHu7NF')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs bg-surface/80 backdrop-blur-md text-secondary text-label-sm rounded-full font-headline-sm flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Edge Ready
+          </span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="text-label-sm text-primary uppercase tracking-wider font-headline-sm">DevOps</span>
+<h3 class="text-headline-sm text-on-surface">High-Throughput Gateway</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Programmable API gateway featuring WebAssembly plugins, dynamic rate limiting, and DDoS mitigation.</p>
+</div>
+<div class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">In Stock: <strong class="text-on-surface">64 units</strong></span>
+<span class="text-headline-md text-primary">$299.00</span>
+</div>
+<button class="w-full py-space-sm px-space-md bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container rounded-xl text-label-md font-headline-sm flex items-center justify-center gap-space-sm transition-all shadow-md active:scale-95" onclick="addToCart(this, 'High-Throughput Gateway')">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+              Add to Cart
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Script -->
+<script>
+    let cartCount = 3;
+
+    function addToCart(btn, productName) {
+      cartCount++;
+      
+      // Update badge in shell if exists
+      const cartNav = document.querySelector('nav [data-path="cart"]');
+      if (cartNav) {
+        let badge = cartNav.querySelector('.cart-badge');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'ml-space-xs px-1.5 py-0.5 bg-secondary text-on-secondary text-label-sm rounded-full font-headline-sm cart-badge';
+          cartNav.appendChild(badge);
+        }
+        badge.textContent = cartCount;
+      }
+
+      // Micro-animation on button
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span> Added Successfully!';
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('bg-secondary', 'text-on-secondary');
+      
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('bg-secondary', 'text-on-secondary');
+        btn.classList.add('bg-primary', 'text-on-primary');
+      }, 1500);
+    }
+
+    // Filter functionality
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryBtns.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'font-headline-sm');
+          b.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'font-headline-sm');
+
+        const category = btn.getAttribute('data-category');
+        productCards.forEach(card => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('product-search');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      productCards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        if (name.includes(term)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-margin"><div class="max-w-7xl mx-auto px-gutter text-center text-on-surface-variant text-body-sm">© 2024 PayStock Enterprise Platform. All rights reserved.</div></footer></body></html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-primary": "#005ac2",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed": "#d9e2fc",
+          "on-primary-container": "#00285d",
+          "surface-variant": "#2f3445",
+          "on-error": "#690005",
+          "background": "#0d1322",
+          "primary-fixed-dim": "#adc6ff",
+          "error-container": "#93000a",
+          "on-tertiary-fixed-variant": "#3e475b",
+          "surface-dim": "#0d1322",
+          "surface-container-low": "#151b2b",
+          "tertiary": "#bdc6e0",
+          "surface-container-highest": "#2f3445",
+          "on-tertiary": "#273044",
+          "on-primary": "#002e6a",
+          "inverse-on-surface": "#2a3040",
+          "primary": "#adc6ff",
+          "on-primary-fixed": "#001a42",
+          "secondary-fixed-dim": "#2fd9f4",
+          "surface-container-lowest": "#080e1d",
+          "on-secondary-fixed": "#001f25",
+          "on-surface-variant": "#c2c6d6",
+          "surface-bright": "#33394a",
+          "tertiary-fixed-dim": "#bdc6e0",
+          "surface-tint": "#adc6ff",
+          "outline": "#8c909f",
+          "on-secondary-fixed-variant": "#004e5a",
+          "secondary-container": "#00cbe6",
+          "on-surface": "#dde2f8",
+          "primary-fixed": "#d8e2ff",
+          "on-tertiary-fixed": "#121b2e",
+          "on-tertiary-container": "#212a3d",
+          "primary-container": "#4d8eff",
+          "on-background": "#dde2f8",
+          "tertiary-container": "#8890a8",
+          "on-primary-fixed-variant": "#004395",
+          "secondary-fixed": "#a2eeff",
+          "surface-container": "#191f2f",
+          "secondary": "#5de6ff",
+          "on-secondary": "#00363e",
+          "surface": "#0d1322",
+          "surface-container-high": "#242a3a",
+          "outline-variant": "#424754",
+          "inverse-surface": "#dde2f8",
+          "error": "#ffb4ab",
+          "on-secondary-container": "#00515d"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="PayStock Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJsNBFU9UFKTuoam1e-7_rfdKyzFi2WKiHiJN0CqzRSxN5Zek-30B2n18D-nSwYoxe3ojPNbnn01zq8W12-V_77EkzpNwR-8p8RQvcQhqzZJwgBmHgOrq3s6gorVssxu9aFm69zsJfseW1rWUG4Cy9F5u1xqc6myeHinP1eSlPzntHYMDYHJvxjLrEURFP6uPeuTWSuxXV_uvqypUOERex3kYnfDjlDF5HyZ1hsM_L"/><span class="text-headline-sm text-on-surface tracking-tight">PayStock</span></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="products" href="#">Products</a><a aria-current="page" class="transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg" data-path="cart" href="#">Cart</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders" href="#">Orders</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="saga-timeline" href="#">Saga Timeline</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container px-space-sm py-space-xs rounded-lg border border-outline-variant"><span class="text-label-sm text-on-surface-variant mr-space-xs">Role:</span><a class="text-label-md text-primary font-headline-sm px-space-xs rounded" data-path="customer-dashboard" href="#">Customer</a><span class="text-outline-variant mx-space-xs">/</span><a class="text-label-md text-on-surface-variant hover:text-on-surface px-space-xs rounded" data-path="admin-overview" href="#">Admin</a></div><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined">notifications</span><span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-secondary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full min-h-screen pb-24">
+<!-- Top Banner / Editorial Header -->
+<section class="w-full bg-surface-container-low px-gutter py-space-xl relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 via-secondary/5 to-transparent pointer-events-none"></div>
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg relative z-10">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="px-space-sm py-space-xs rounded-full bg-primary/10 text-primary text-label-sm font-headline-sm uppercase tracking-wider">Checkout Terminal</span>
+<span class="text-outline text-label-sm">/</span>
+<span class="text-on-surface-variant text-label-sm">Multi-Runtime Distributed Transaction</span>
+</div>
+<h1 class="text-headline-xl text-on-surface tracking-tight">Shopping Cart &amp; Saga Dispatch</h1>
+<p class="text-body-lg text-on-surface-variant mt-space-xs max-w-2xl">Review your selected microservice licenses and infrastructure instances. Submitting will trigger an orchestrated distributed saga across payment, inventory, and fulfillment runtimes.</p>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container px-space-md py-space-sm rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[24px]">lock</span>
+<div>
+<div class="text-label-md text-on-surface font-headline-sm">TLS 1.3 Encrypted Session</div>
+<div class="text-body-sm text-on-surface-variant">Secure Enterprise Node #4892</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<section class="max-w-7xl mx-auto px-gutter w-full mt-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column: Itemized List of Microservices (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-md text-on-surface">Cart Items <span class="text-primary font-body-lg ml-space-sm">(3 Services)</span></h2>
+<button class="text-label-md text-on-surface-variant hover:text-error transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span> Clear Cart
+        </button>
+</div>
+<!-- Item 1 -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-lg transition-all hover:bg-surface-container-high">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-primary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[32px]">hub</span>
+</div>
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="text-headline-sm text-on-surface">Kafka Event Streaming Mesh</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-label-sm text-on-surface-variant">v3.4.1</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">High-throughput real-time event backbone with automated partition scaling.</p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="text-label-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span> Instant Provision</span>
+<span class="text-label-sm text-outline">Runtime: Go / JVM</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto gap-space-lg pt-space-md sm:pt-0 border-t sm:border-0 border-outline-variant/20">
+<div class="flex items-center bg-surface rounded-lg p-1">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="decrement(this)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-10 text-center font-headline-sm text-on-surface quantity-val">1</span>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="increment(this)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="text-right">
+<div class="text-headline-sm text-on-surface item-price" data-base="249.00">$249.00</div>
+<div class="text-body-sm text-on-surface-variant">/mo per node</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-space-xs" onclick="removeItem(this)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-lg transition-all hover:bg-surface-container-high">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-secondary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[32px]">shield</span>
+</div>
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="text-headline-sm text-on-surface">Zero-Trust OAuth2 Auth Gateway</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-label-sm text-on-surface-variant">v2.1.0</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Distributed JWT validation, rate limiting, and mTLS edge termination.</p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="text-label-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span> Instant Provision</span>
+<span class="text-label-sm text-outline">Runtime: Rust</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto gap-space-lg pt-space-md sm:pt-0 border-t sm:border-0 border-outline-variant/20">
+<div class="flex items-center bg-surface rounded-lg p-1">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="decrement(this)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-10 text-center font-headline-sm text-on-surface quantity-val">2</span>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="increment(this)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="text-right">
+<div class="text-headline-sm text-on-surface item-price" data-base="180.00">$360.00</div>
+<div class="text-body-sm text-on-surface-variant">/mo per node</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-space-xs" onclick="removeItem(this)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-lg transition-all hover:bg-surface-container-high">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-tertiary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[32px]">database</span>
+</div>
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="text-headline-sm text-on-surface">Distributed Vector DB Cluster</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-label-sm text-on-surface-variant">v1.8.4</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Optimized for semantic search and high-dimensional embeddings indexing.</p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="text-label-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span> Instant Provision</span>
+<span class="text-label-sm text-outline">Runtime: C++ / Python</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto gap-space-lg pt-space-md sm:pt-0 border-t sm:border-0 border-outline-variant/20">
+<div class="flex items-center bg-surface rounded-lg p-1">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="decrement(this)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-10 text-center font-headline-sm text-on-surface quantity-val">1</span>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="increment(this)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="text-right">
+<div class="text-headline-sm text-on-surface item-price" data-base="450.00">$450.00</div>
+<div class="text-body-sm text-on-surface-variant">/mo per cluster</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-space-xs" onclick="removeItem(this)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Cluster Resource Allocation Preview -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex items-center justify-between mt-space-md">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-primary text-[28px]">dns</span>
+<div>
+<div class="text-headline-sm text-on-surface">Target Kubernetes Cluster: us-east-prod-01</div>
+<div class="text-body-sm text-on-surface-variant">Namespace: <code class="text-primary">paystock-core</code> • 4 Nodes Available</div>
+</div>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-surface text-on-surface hover:bg-surface-bright transition-colors text-label-md font-headline-sm">Configure Namespace</button>
+</div>
+</div>
+<!-- Right Column: Price Calculation & Checkout (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-lg sticky top-24">
+<h3 class="text-headline-md text-on-surface pb-space-sm border-b border-outline-variant/20">Order Summary</h3>
+<!-- Coupon Input -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-md text-on-surface-variant font-headline-sm">Enterprise Coupon / Promo Code</label>
+<div class="flex gap-space-sm">
+<input class="bg-surface border border-outline-variant rounded-lg px-space-md py-space-sm text-on-surface placeholder:text-outline text-body-md w-full focus:outline-none focus:border-secondary transition-colors uppercase font-mono" placeholder="e.g. SAGA2024" type="text"/>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-highest text-on-surface hover:bg-primary hover:text-on-primary transition-colors text-label-md font-headline-sm shrink-0" onclick="applyCoupon()">Apply</button>
+</div>
+<span class="text-label-sm text-secondary hidden" id="coupon-success"><span class="material-symbols-outlined text-[12px] align-middle">check_circle</span> 15% Enterprise Tier Discount Applied</span>
+</div>
+<!-- Calculations -->
+<div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/20">
+<div class="flex justify-between items-center text-body-md text-on-surface-variant">
+<span>Subtotal (4 licenses)</span>
+<span class="text-on-surface font-headline-sm" id="subtotal-display">$1,059.00</span>
+</div>
+<div class="flex justify-between items-center text-body-md text-on-surface-variant" id="discount-row" style="display: none;">
+<span class="text-secondary">Enterprise Discount (15%)</span>
+<span class="text-secondary font-headline-sm" id="discount-display">-$158.85</span>
+</div>
+<div class="flex justify-between items-center text-body-md text-on-surface-variant">
+<span>Estimated Cloud Tax &amp; Compliance</span>
+<span class="text-on-surface font-headline-sm" id="tax-display">$84.72</span>
+</div>
+<div class="flex justify-between items-center text-body-md text-on-surface-variant">
+<span>Saga Orchestration Fee</span>
+<span class="text-secondary font-headline-sm">FREE</span>
+</div>
+</div>
+<!-- Total -->
+<div class="flex justify-between items-center pt-space-md border-t border-outline-variant/20">
+<div>
+<div class="text-headline-sm text-on-surface">Total Due Today</div>
+<div class="text-body-sm text-on-surface-variant">Billed monthly, cancel anytime</div>
+</div>
+<div class="text-headline-xl text-primary font-headline-xl" id="total-display">$1,143.72</div>
+</div>
+<!-- Submit Order & Trigger Saga Button -->
+<div class="flex flex-col gap-space-sm mt-space-sm">
+<button class="w-full py-space-md px-space-lg rounded-xl bg-primary text-on-primary hover:bg-primary-container transition-all shadow-[0_0_20px_rgba(77,142,255,0.3)] hover:shadow-[0_0_30px_rgba(77,142,255,0.5)] flex items-center justify-center gap-space-sm font-headline-md text-body-lg cursor-pointer group" onclick="triggerSagaCheckout()">
+<span class="material-symbols-outlined group-hover:rotate-45 transition-transform duration-300">bolt</span>
+<span>Submit Order &amp; Trigger Saga</span>
+</button>
+<div class="flex items-center justify-center gap-space-xs text-label-sm text-on-surface-variant mt-space-xs">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified_user</span>
+<span>256-bit TLS Encrypted Transaction Protocol</span>
+</div>
+</div>
+<!-- Mini Telemetry badge -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-center justify-between text-body-sm mt-space-sm">
+<span class="text-on-surface-variant">Saga Orchestrator Status</span>
+<span class="flex items-center gap-1.5 text-secondary font-headline-sm"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> Ready (Node 03)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Saga Simulation Modal (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-background/80 backdrop-blur-md flex items-center justify-center p-gutter hidden" id="saga-modal">
+<div class="bg-surface-container rounded-2xl p-space-xl max-w-lg w-full shadow-2xl flex flex-col gap-space-lg border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined animate-spin">sync</span>
+</div>
+<div>
+<h3 class="text-headline-md text-on-surface">Executing Distributed Saga</h3>
+<p class="text-body-sm text-on-surface-variant">Transaction ID: <code class="text-primary">saga_9981-prod-tx</code></p>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeSagaModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Steps Progress -->
+<div class="flex flex-col gap-space-md my-space-sm">
+<div class="flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-high transition-all" id="step-1">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<div class="flex-1">
+<div class="text-headline-sm text-on-surface text-sm">1. Payment Authorization Service</div>
+<div class="text-body-sm text-on-surface-variant text-xs">Captured $1,143.72 via Stripe Enterprise Gateway</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low transition-all opacity-60" id="step-2">
+<span class="material-symbols-outlined text-outline" id="icon-step-2">radio_button_unchecked</span>
+<div class="flex-1">
+<div class="text-headline-sm text-on-surface text-sm">2. Inventory Allocation &amp; Provisioning</div>
+<div class="text-body-sm text-on-surface-variant text-xs">Reserving 4 node licenses in us-east-prod-01</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low transition-all opacity-60" id="step-3">
+<span class="material-symbols-outlined text-outline" id="icon-step-3">radio_button_unchecked</span>
+<div class="flex-1">
+<div class="text-headline-sm text-on-surface text-sm">3. Billing &amp; Invoice Dispatch</div>
+<div class="text-body-sm text-on-surface-variant text-xs">Generating cryptographically signed tax invoice</div>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-space-md pt-space-md border-t border-outline-variant/20">
+<button class="px-space-lg py-space-sm rounded-lg bg-surface text-on-surface hover:bg-surface-bright transition-colors text-label-md font-headline-sm hidden" id="modal-close-btn" onclick="closeSagaModal()">View Orders Dashboard</button>
+</div>
+</div>
+</div>
+<script>
+    let discountActive = false;
+
+    function updateTotals() {
+      let items = document.querySelectorAll('.bg-surface-container');
+      let subtotal = 0;
+      
+      // Select only items inside the cart list
+      document.querySelectorAll('.lg\\:col-span-8 .bg-surface-container').forEach(card => {
+        let qtyElem = card.querySelector('.quantity-val');
+        let priceElem = card.querySelector('.item-price');
+        if (qtyElem && priceElem) {
+          let qty = parseInt(qtyElem.textContent);
+          let base = parseFloat(priceElem.getAttribute('data-base'));
+          let lineTotal = qty * base;
+          priceElem.textContent = '$' + lineTotal.toFixed(2);
+          subtotal += lineTotal;
+        }
+      });
+
+      document.getElementById('subtotal-display').textContent = '$' + subtotal.toFixed(2);
+      
+      let discount = discountActive ? subtotal * 0.15 : 0;
+      if (discountActive) {
+        document.getElementById('discount-row').style.display = 'flex';
+        document.getElementById('discount-display').textContent = '-$' + discount.toFixed(2);
+      } else {
+        document.getElementById('discount-row').style.display = 'none';
+      }
+
+      let taxable = subtotal - discount;
+      let tax = taxable * 0.08;
+      document.getElementById('tax-display').textContent = '$' + tax.toFixed(2);
+
+      let total = taxable + tax;
+      document.getElementById('total-display').textContent = '$' + total.toFixed(2);
+    }
+
+    function increment(btn) {
+      let valElem = btn.parentElement.querySelector('.quantity-val');
+      let qty = parseInt(valElem.textContent) + 1;
+      valElem.textContent = qty;
+      updateTotals();
+    }
+
+    function decrement(btn) {
+      let valElem = btn.parentElement.querySelector('.quantity-val');
+      let qty = parseInt(valElem.textContent);
+      if (qty > 1) {
+        valElem.textContent = qty - 1;
+        updateTotals();
+      }
+    }
+
+    function removeItem(btn) {
+      let card = btn.closest('.bg-surface-container');
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px)';
+      setTimeout(() => {
+        card.remove();
+        updateTotals();
+      }, 200);
+    }
+
+    function applyCoupon() {
+      let input = document.querySelector('input[placeholder="e.g. SAGA2024"]');
+      if (input.value.trim().toUpperCase() === 'SAGA2024' || input.value.trim() !== '') {
+        discountActive = true;
+        document.getElementById('coupon-success').classList.remove('hidden');
+        updateTotals();
+      }
+    }
+
+    function triggerSagaCheckout() {
+      let modal = document.getElementById('saga-modal');
+      modal.classList.remove('hidden');
+
+      // Simulate steps progression
+      setTimeout(() => {
+        let step2 = document.getElementById('step-2');
+        step2.classList.remove('opacity-60', 'bg-surface-container-low');
+        step2.classList.add('bg-surface-container-high');
+        document.getElementById('icon-step-2').textContent = 'check_circle';
+        document.getElementById('icon-step-2').className = 'material-symbols-outlined text-secondary';
+      }, 1200);
+
+      setTimeout(() => {
+        let step3 = document.getElementById('step-3');
+        step3.classList.remove('opacity-60', 'bg-surface-container-low');
+        step3.classList.add('bg-surface-container-high');
+        document.getElementById('icon-step-3').textContent = 'check_circle';
+        document.getElementById('icon-step-3').className = 'material-symbols-outlined text-secondary';
+        document.getElementById('modal-close-btn').classList.remove('hidden');
+      }, 2400);
+    }
+
+    function closeSagaModal() {
+      document.getElementById('saga-modal').classList.add('hidden');
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-margin"><div class="max-w-7xl mx-auto px-gutter text-center text-on-surface-variant text-body-sm">© 2024 PayStock Enterprise Platform. All rights reserved.</div></footer></body></html>

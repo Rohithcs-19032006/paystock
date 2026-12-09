@@ -37,6 +37,8 @@ outbox:
   batch-size: ${OUTBOX_BATCH_SIZE:50}
 
 security:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
   jwt:
     issuer: ${JWT_ISSUER:paystock}
     signing-key: ${JWT_SIGNING_KEY:dev-only-signing-key-change-in-production-must-be-at-least-256-bits-long}
